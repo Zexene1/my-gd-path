@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Journey of zexene1</title>
+    <style>
+        body {
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid #333;
+            padding: 40px;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 1);
+            position: relative;
+        }
+
+        .lang-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid #fff;
+            padding: 5px 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8em;
+        }
+
+        h1, h2, h3 { text-transform: uppercase; letter-spacing: 2px; }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            border-bottom: 1px solid #444;
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            color: #ff0000;
+            text-shadow: 2px 2px 0px #300000;
+            border-left: 5px solid #ff0000;
+            padding-left: 15px;
+            margin-top: 40px;
+        }
+
+        strong { color: #ff0000; text-shadow: 0 0 5px rgba(255, 0, 0, 0.5); }
+        .highlight-white { color: #fff; text-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 10px; }
+
+        .story-block {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 25px;
+            margin-top: 20px;
+            border: 1px solid #222;
+        }
+
+        .story-block p { margin-bottom: 15px; color: #ccc; }
+
+        .footer-note {
+            text-align: center;
+            font-style: italic;
+            color: #ff0000;
+            margin-top: 30px;
+            padding: 15px;
+            border: 1px dashed #ff0000;
+            background: rgba(255, 0, 0, 0.05);
+        }
+
+        .main-btn {
+            display: block;
+            margin: 30px auto;
+            background: transparent;
+            color: #fff;
+            border: 2px solid #fff;
+            padding: 15px 30px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .main-btn:hover {
+            background: #ff0000;
+            border-color: #ff0000;
+            box-shadow: 0 0 20px #ff0000;
+        }
+
+        #toast {
+            visibility: hidden;
+            min-width: 250px;
+            background-color: #ff0000;
+            color: #fff;
+            text-align: center;
+            padding: 16px;
+            position: fixed;
+            z-index: 100;
+            left: 50%;
+            bottom: 30px;
+            transform: translateX(-50%);
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        #toast.show { visibility: visible; animation: fadein 0.5s, fadeout 0.5s 2.5s; }
+        @keyframes fadein { from {bottom: 0; opacity: 0;} to {bottom: 30px; opacity: 1;} }
+        @keyframes fadeout { from {bottom: 30px; opacity: 1;} to {bottom: 0; opacity: 0;} }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button class="lang-switch" onclick="toggleLang()">EN / RU</button>
+        
+        <header>
+            <h1 id="mainTitle">Путь zexene1 в Geometry Dash</h1>
+        </header>
+
+        <main>
+            <section>
+                <h2 id="demonsTitle">Пройденные Демоны</h2>
+                <ul id="demonsList">
+                    <li><span class="highlight-white">Windy Landscape</span> (Insane Demon)</li>
+                    <li><span class="highlight-white">SuperSonic</span> (Insane Demon) — 3 дня назад</li>
+                    <li><span class="highlight-white">Crazy</span> (Hard Demon) — 2671 попытка, слив на 91%, но добил через 3 попытки (14.07.2025)</li>
+                    <li><span class="highlight-white">Ultra Violence</span> (Medium Demon) — пройдено недавно!</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2 id="goalsTitle">Мои цели</h2>
+                <ol>
+                    <li id="goal1"><strong>Thanatophobia</strong> — Текущая цель (Progress: 45%)</li>
+                    <li id="goal2"><strong>Sweater Weather</strong> — После Танатофобии</li>
+                    <li id="goal3"><strong>The Golden</strong> — Моя главная цель</li>
+                </ol>
+            </section>
+
+            <section>
+                <h2 id="historyTitle">Моя История</h2>
+                <div class="story-block" id="storyContent">
+                    <p>Я начал играть в конце 2022 когда мой дядя показал мне эту игру и придумал я название аккаунта: <strong>DimaCreator333</strong> (Который я в итоге потерял).</p>
+                    <p>Я строил разные уровни которые были довольно хорошие для новичка вдохновившись хелл стилем блудбаффом и т.д ну вообщем самые популярные темы. Я скачал читы в начале 2023 для того что бы верифицировать невозможные уровни но меня понесло в прохождения и я сказал на главном профиле что поставил на <strong>СВИ (Sonic Wave Infinity)</strong> 23 процента и только сейчас я понял какой же был это кринж.</p>
+                    <p>Потом в начале 2024 я потерял доступ к аккаунт и создал новый: <strong>DimaCreator122</strong>. Даа не оригинально (меня кстати зовут не Дима а <strong>Вова</strong>) но все же. Именно на этом аккаунте я сделал свой айкон кит И ЭТОТ АККАУНТ Я ТОЖЕ ПОТЕРЯЛ и создал свой новый аккаунт но не ДИМА КРЕАТОР а <strong>zexene1</strong>.</p>
+                    <p>А потом... Я ПРОШЕЛ ПЕРВЫЙ ДЕМОН! Это был <strong>The Nightmare</strong> самый базовый изи демон из баз и прошел я его если не ошибаюсь в 06.02.2025 ииии понеслось потом я начал рубить демоны на пролом.</p>
+                    <p>Первый медиум демон я прошел... неделю назад. Да я не проходил их сразу после 3 изи демонов НУ И ШТО? Я прошел первый хард демон под названием <strong>Crazy</strong> за 2671 попыток и сливом при 91% но я прошел его через 3 попытки после слива. Прошел я его в 07.14 2025 года.</p>
+                    <p>И кстати я прошел уже два инсейн демона в виде <strong>SuperSonic</strong> (3 дня назад) и <strong>Windy Landscape</strong> (еще в 2025 я не записал дату) и после суперсоника я пошел на <strong>Танатофобию</strong> как новый хардест. И тут я пишу этот текст! Да!</p>
+                </div>
+                <div class="footer-note" id="footerNote">
+                    Привет мой друг который наверняка пропустил пару строк листая в самый конец поэтому ИДИ ЧИТАЙ я что зря старался :3
+                </div>
+            </section>
+
+            <button class="main-btn" id="actionButton">Сделать шаг</button>
+        </main>
+
+        <footer>
+            Player: zexene1 | Created in 2026
+        </footer>
+    </div>
+
+    <div id="toast">GG!</div>
+
+    <script>
+        let currentLang = 'ru';
+
+        const translations = {
+            ru: {
+                title: "Путь zexene1 в Geometry Dash",
+                demons: "Пройденные Демоны",
+                demonsList: `
+                    <li><span class="highlight-white">Windy Landscape</span> (Insane Demon)</li>
+                    <li><span class="highlight-white">SuperSonic</span> (Insane Demon) — 3 дня назад</li>
+                    <li><span class="highlight-white">Crazy</span> (Hard Demon) — 2671 попытка, слив на 91%, но добил через 3 попытки (14.07.2025)</li>
+                    <li><span class="highlight-white">Ultra Violence</span> (Medium Demon) — пройдено недавно!</li>
+                `,
+                goals: "Мои цели",
+                goal1: "<strong>Thanatophobia</strong> — Текущая цель (Progress: 45%)",
+                goal2: "<strong>Sweater Weather</strong> — После Танатофобии",
+                goal3: "<strong>The Golden</strong> — Моя главная цель",
+                history: "Моя История",
+                story: `
+                    <p>Я начал играть в конце 2022 когда мой дядя показал мне эту игру и придумал я название аккаунта: <strong>DimaCreator333</strong> (Который я в итоге потерял).</p>
+                    <p>Я строил разные уровни которые были довольно хорошие для новичка вдохновившись хелл стилем блудбаффом и т.д ну вообщем самые популярные темы. Я скачал читы в начале 2023 для того что бы верифицировать невозможные уровни но меня понесло в прохождения и я сказал на главном профиле что поставил на <strong>СВИ (Sonic Wave Infinity)</strong> 23 процента и только сейчас я понял какой же был это кринж.</p>
+                    <p>Потом в начале 2024 я потерял доступ к аккаунт и создал новый: <strong>DimaCreator122</strong>. Даа не оригинально (меня кстати зовут не Дима а <strong>Вова</strong>) но все же. Именно на этом аккаунте я сделал свой айкон кит И ЭТОТ АККАУНТ Я ТОЖЕ ПОТЕРЯЛ и создал свой новый аккаунт но не ДИМА КРЕАТОР а <strong>zexene1</strong>.</p>
+                    <p>А потом... Я ПРОШЕЛ ПЕРВЫЙ ДЕМОН! Это был <strong>The Nightmare</strong> самый базовый изи демон из баз и прошел я его если не ошибаюсь в 06.02.2025 ииии понеслось потом я начал рубить демоны на пролом.</p>
+                    <p>Первый медиум демон я прошел... неделю назад. Да я не проходил их сразу после 3 изи демонов НУ И ШТО? Я прошел первый хард демон под названием <strong>Crazy</strong> за 2671 попыток и сливом при 91% но я прошел его через 3 попытки после слива. Прошел я его в 07.14 2025 года.</p>
+                    <p>И кстати я прошел уже два инсейн демона в виде <strong>SuperSonic</strong> (3 дня назад) и <strong>Windy Landscape</strong> (еще в 2025 я не записал дату) и после суперсоника я пошел на <strong>Танатофобию</strong> как новый хардест. И тут я пишу этот текст! Да!</p>
+                `,
+                note: "Привет мой друг который наверняка пропустил пару строк листая в самый конец поэтому ИДИ ЧИТАЙ я что зря старался :3",
+                btn: "Сделать шаг",
+                toast: ["GG!", "The Golden ждет...", "Не сдавайся, Вова!", "Новый рекорд: 46%!", "Вперед к Sweater Weather!"]
+            },
+            en: {
+                title: "zexene1's Path in Geometry Dash",
+                demons: "Completed Demons",
+                demonsList: `
+                    <li><span class="highlight-white">Windy Landscape</span> (Insane Demon)</li>
+                    <li><span class="highlight-white">SuperSonic</span> (Insane Demon) — 3 days ago</li>
+                    <li><span class="highlight-white">Crazy</span> (Hard Demon) — 2671 attempts, fail at 91%, but beaten in 3 attempts after (07.14.2025)</li>
+                    <li><span class="highlight-white">Ultra Violence</span> (Medium Demon) — recently beaten!</li>
+                `,
+                goals: "My Goals",
+                goal1: "<strong>Thanatophobia</strong> — Current goal (Progress: 45%)",
+                goal2: "<strong>Sweater Weather</strong> — After Thanatophobia",
+                goal3: "<strong>The Golden</strong> — My ultimate goal",
+                history: "My Story",
+                story: `
+                    <p>I started playing in late 2022 when my uncle showed me this game and I came up with an account name: <strong>DimaCreator333</strong> (which I eventually lost).</p>
+                    <p>I built various levels that were pretty good for a beginner, inspired by "hell style," Bloodbath, etc. In early 2023, I downloaded cheats to verify impossible levels, but then I got carried away and claimed 23% on <strong>SWI (Sonic Wave Infinity)</strong>. Only now do I realize how cringe that was.</p>
+                    <p>In early 2024, I lost access and created a new one: <strong>DimaCreator122</strong> (my real name is <strong>Vova</strong>, not Dima). I made my icon kit there, BUT I LOST THAT TOO. Then I created <strong>zexene1</strong>.</p>
+                    <p>And then... I BEAT MY FIRST DEMON! It was <strong>The Nightmare</strong>, beaten around 02.06.2025, and from there I started crushing demons.</p>
+                    <p>I beat my first medium demon (Ultra Violence) a week ago. Yeah, I didn't beat them right after 3 easy demons, SO WHAT? I beat <strong>Crazy</strong> (Hard Demon) in 2671 attempts after failing at 91%. Beaten on 07.14.2025.</p>
+                    <p>Now I have two insane demons: <strong>SuperSonic</strong> (3 days ago) and <strong>Windy Landscape</strong>. After SuperSonic, I went for <strong>Thanatophobia</strong> as my new hardest. 45% progress while writing this!</p>
+                `,
+                note: "Hey friend, you probably skipped some lines, so GO BACK AND READ IT! Did I write this for nothing? :3",
+                btn: "Take a Step",
+                toast: ["GG!", "The Golden is calling...", "Don't give up, Vova!", "New Best: 46%!", "Let's go for Sweater Weather!"]
+            }
+        };
+
+        function toggleLang() {
+            currentLang = currentLang === 'ru' ? 'en' : 'ru';
+            const t = translations[currentLang];
+            document.getElementById('mainTitle').innerText = t.title;
+            document.getElementById('demonsTitle').innerText = t.demons;
+            document.getElementById('demonsList').innerHTML = t.demonsList;
+            document.getElementById('goalsTitle').innerText = t.goals;
+            document.getElementById('goal1').innerHTML = t.goal1;
+            document.getElementById('goal2').innerHTML = t.goal2;
+            document.getElementById('goal3').innerHTML = t.goal3;
+            document.getElementById('historyTitle').innerText = t.history;
+            document.getElementById('storyContent').innerHTML = t.story;
+            document.getElementById('footerNote').innerText = t.note;
+            document.getElementById('actionButton').innerText = t.btn;
+        }
+
+        const btn = document.getElementById('actionButton');
+        const toast = document.getElementById('toast');
+        btn.onclick = function() {
+            const phrases = translations[currentLang].toast;
+            toast.innerText = phrases[Math.floor(Math.random() * phrases.length)];
+            toast.className = "show";
+            setTimeout(() => { toast.className = ""; }, 3000);
+        };
+    </script>
+</body>
+</html>
